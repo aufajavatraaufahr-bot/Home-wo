@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeenFit - Aplikasi Kalistenik Rumahan & DIY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #ff4757;
+            --secondary: #ffa502;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #2ed573;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 80px; /* Spasi untuk bottom navigation */
+        }
+
+        /* Header App Style */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 30px 20px 40px 20px;
+            text-align: center;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .age-badge {
+            background-color: rgba(0, 0, 0, 0.3);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Container Main */
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        /* App Pages */
+        .app-page {
+            display: none;
+        }
+
+        .app-page.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Card Layout like Play Store App */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-header-badge {
+            background-color: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+
+        /* List Workout Style */
+        .exercise-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .exercise-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .exercise-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .exercise-rep {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            font-weight: bold;
+            background: rgba(255,165,0,0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* Interactive Timer Section */
+        .timer-box {
+            text-align: center;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            padding: 25px;
+            border: 2px solid var(--primary);
+        }
+
+        .timer-display {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 10px 0;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        .timer-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.2s;
+        }
+
+        .timer-btn:active {
+            transform: scale(0.95);
+        }
+
+        .timer-btn.secondary-btn {
+            background-color: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-main);
+        }
+
+        /* DIY Steps Style */
+        .diy-step {
+            margin-top: 12px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 12px;
+        }
+        .diy-step h4 {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        /* Bottom Navigation Bar like Mobile App */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e293b;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 25%;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TEENFIT</h1>
+        <p>Aplikasi Kalistenik Mandiri & Nutrisi Remaja</p>
+        <div class="age-badge">🎯 Khusus Usia 14 - 20 Tahun</div>
+    </header>
+
+    <div class="container">
+
+        <div id="workout-page" class="app-page active">
+            <h2 class="section-title">💪 Menu Latihan Kalistenik</h2>
+            
+            <div class="card">
+                <span class="card-header-badge">Upper Body</span>
+                <h3>Dada, Bahu & Lengan</h3>
+                <p>Melatih kekuatan otot bagian atas dengan berat tubuh sendiri.</p>
+                <ul class="exercise-list">
+                    <li class="exercise-item"><span class="exercise-name">Regular Push-up</span> <span class="exercise-rep">3 Set x 12 Reps</span></li>
+                    <li class="exercise-item"><span class="exercise-name">Decline Push-up (Kaki di kursi)</span> <span class="exercise-rep">3 Set x 10 Reps</span></li>
+                    <li class="exercise-item"><span class="exercise-name">Chair Dips (Otot Tricep)</span> <span class="exercise-rep">3 Set x 12 Reps</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="card-header-badge">Core / Perut</span>
+                <h3>Membentuk Otot Inti (Abs)</h3>
+                <p>Meningkatkan stabilitas tubuh dan meratakan perut.</p>
+                <ul class="exercise-list">
+                    <li class="exercise-item"><span class="exercise-name">Plank Tahanan</span> <span class="exercise-rep">3 Set x 45 Detik</span></li>
+                    <li class="exercise-item"><span class="exercise-name">Abdominal Crunch</span> <span class="exercise-rep">3 Set x 15 Reps</span></li>
+                    <li class="exercise-item"><span class="exercise-name">Leg Raises (Perut Bawah)</span> <span class="exercise-rep">3 Set x 12 Reps</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="card-header-badge">Lower Body</span>
+                <h3>Kaki Kokoh & Kuat</h3>
+                <p>Penting untuk merangsang hormon pertumbuhan usia remaja.</p>
+                <ul class="exercise-list">
+                    <li class="exercise-item"><span class="exercise-name">Air Squats</span> <span class="exercise-rep">4 Set x 15 Reps</span></li>
+                    <li class="exercise-item"><span class="exercise-name">Walking Lunges</span> <span class="exercise-rep">3 Set x 10 Reps</span></li>
+                    <li class="exercise-item"><span class="exercise-name">Calf Raises (Betis)</span> <span class="exercise-rep">3 Set x 20 Reps</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="timer-page" class="app-page">
+            <h2 class="section-title">⏱️ Timer Istirahat Latihan</h2>
+            <div class="card timer-box">
+                <p>Gunakan waktu istirahat 60 detik antar-set agar otot pulih maksimal.</p>
+                <div class="timer-display" id="display">60</div>
+                <button class="timer-btn" id="startBtn" onclick="toggleTimer()">Mulai</button>
+                <button class="timer-btn secondary-btn" onclick="resetTimer()">Reset</button>
+            </div>
+            
+            <div class="card" style="margin-top: 20px;">
+                <h3>Tips Istirahat Remaja</h3>
+                <p>Selama waktu jeda/istirahat, usahakan tetap berdiri dan atur napas dalam-dalam. Jangan langsung duduk atau rebahan agar aliran oksigen tetap lancar ke seluruh otot.</p>
+            </div>
+        </div>
+
+        <div id="makanan-page" class="app-page">
+            <h2 class="section-title">🍳 Aktivitas Makanan & Gizi</h2>
+            
+            <div class="card">
+                <span class="card-header-badge" style="background-color: var(--success)">Protein Tinggi</span>
+                <h3>Zat Pembangun Otot (Wajib)</h3>
+                <p>Remaja usia 14-20 tahun butuh pasokan protein yang cukup agar jaringan otot yang robek saat kalistenik bisa tumbuh lebih besar dan kuat.</p>
+                <ul class="exercise-list" style="margin-top: 12px;">
+                    <li class="exercise-item"><span class="exercise-name">🥚 Telur Rebus (2 butir sehari)</span> <span class="exercise-rep">Paling Murah</span></li>
+                    <li class="exercise-item"><span class="exercise-name">🍗 Dada Ayam / Daging / Ikan</span> <span class="exercise-rep">Sangat Bagus</span></li>
+                    <li class="exercise-item"><span class="exercise-name">🫘 Tempe & Tahu Goreng/Bacem</span> <span class="exercise-rep">Protein Nabati</span></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <span class="card-header-badge" style="background-color: var(--secondary)">Energi</span>
+                <h3>Karbohidrat & Buah Pendukung</h3>
+                <p>Sumber bertenaga utama agar tidak lemas saat latihan di rumah.</p>
+                <ul class="exercise-list" style="margin-top: 12px;">
+                    <li class="exercise-item"><span class="exercise-name">🍌 Buah Pisang</span> <span class="exercise-rep">Makan 15 Menit Sebelum Latihan</span></li>
+                    <li class="exercise-item"><span class="exercise-name">🍚 Nasi Putih / Kentang</span> <span class="exercise-rep">Sumber Karbo Utama</span></li>
+                    <li class="exercise-item"><span class="exercise-name">🥛 Air Putih (Minimal 2.5L/Hari)</span> <span class="exercise-rep">Cegah Dehidrasi</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="diy-page" class="app-page">
+            <h2 class="section-title">🛠️ Panduan Pembuatan Alat Olahraga DIY</h2>
+            
+            <div class="card">
+                <h3>1. Dumbbell Botol Pasir</h3>
+                <p><strong>Fungsi:</strong> Melatih kekuatan tangan, bicep curl, dan shoulder press.</p>
+                <div class="diy-step">
+                    <h4>Bahan:</h4>
+                    <p>2 Botol bekas ukuran 1.5 Liter, pasir kering/semen, lakban kain hitam tebal, kayu silinder 30cm untuk pegangan.</p>
+                </div>
+                <div class="diy-step">
+                    <h4>Cara Buat:</h4>
+                    <p>Isi kedua botol dengan pasir hingga padat dan berat. Masukkan ujung kayu ke dalam mulut botol pertama dan kedua sebagai penyambung tengah. Lilit seluruh area sambungan menggunakan lakban secara berlapis agar kuat dan tidak goyang.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>2. Parallettes Push-Up dari Pipa PVC</h3>
+                <p><strong>Fungsi:</strong> Mengurangi beban pada pergelangan tangan saat melakukan push-up dalam atau gerakan L-Sit.</p>
+                <div class="diy-step">
+                    <h4>Bahan:</h4>
+                    <p>Pipa PVC ukuran 1 atau 1.25 inci (pilih yang tebal), 4 buah sambungan siku (L), 4 buah sambungan T, Lem pipa.</p>
+                </div>
+                <div class="diy-step">
+                    <h4>Cara Buat:</h4>
+                    <p>Potong pipa menjadi 2 bagian sepanjang 25cm (untuk pegangan). Potong lagi 8 bagian kecil ukuran 10cm (untuk kaki penopang). Rakit menyerupai huruf U terbalik dengan penopang T di bagian bawahnya. Rekatkan menggunakan lem pipa secara permanen agar aman menahan berat badan.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchPage('workout', this)">
+            <span class="nav-icon">💪</span>
+            Latihan
+        </button>
+        <button class="nav-item" onclick="switchPage('timer', this)">
+            <span class="nav-icon">⏱️</span>
+            Timer
+        </button>
+        <button class="nav-item" onclick="switchPage('makanan', this)">
+            <span class="nav-icon">🍳</span>
+            Nutrisi
+        </button>
+        <button class="nav-item" onclick="switchPage('diy', this)">
+            <span class="nav-icon">🛠️</span>
+            Alat DIY
+        </button>
+    </nav>
+
+    <script>
+        // Fungsi Navigasi Tab Halaman
+        function switchPage(pageId, button) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.app-page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Matikan status aktif semua tombol navigasi
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            
+            // Tampilkan halaman & aktifkan tombol yang dipilih
+            document.getElementById(pageId + '-page').classList.add('active');
+            button.classList.add('active');
+            
+            // Scroll otomatis ke atas halaman saat pindah menu
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Logic Timer Istirahat Mandiri
+        let timeLeft = 60;
+        let timerId = null;
+
+        function toggleTimer() {
+            const startBtn = document.getElementById('startBtn');
+            
+            if (timerId === null) {
+                // Mulai Hitung Mundur
+                startBtn.innerText = "Jeda";
+                startBtn.style.backgroundColor = "#ffa502";
+                
+                timerId = setInterval(() => {
+                    timeLeft--;
+                    document.getElementById('display').innerText = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerId);
+                        timerId = null;
+                        alert("Waktu istirahat selesai! Ayo lanjut set berikutnya! 🔥");
+                        resetTimer();
+                    }
+                }, 1000);
+            } else {
+                // Jeda Timer
+                clearInterval(timerId);
+                timerId = null;
+                startBtn.innerText = "Lanjutkan";
+                startBtn.style.backgroundColor = "#ff4757";
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerId);
+            timerId = null;
+            timeLeft = 60;
+            document.getElementById('display').innerText = timeLeft;
+            const startBtn = document.getElementById('startBtn');
+            startBtn.innerText = "Mulai";
+            startBtn.style.backgroundColor = "#ff4757";
+        }
+    </script>
+</body>
+</html>
